@@ -34,6 +34,36 @@ try {document.documentElement.classList.toggle('dark',(localStorage.getItem('app
 </div>
 <section id="projects">
 <h2>Selected projects</h2>
+<div class="feature glass">
+  <div>
+    <small>Featured project · Healthcare analytics</small>
+    <h3>Intelligent Booking Reliability &amp; Prediction System (IBRPS)</h3>
+    <p>Which home sample collections need a confirmation call first? I built a Streamlit dashboard that ranks bookings by the risk of cancellation, rescheduling or a hold, and explains each flag.</p>
+    <ul class="stack"><li>Python</li><li>MySQL</li><li>SQLAlchemy</li><li>Pandas</li><li>Streamlit</li><li>Plotly</li></ul>
+  </div>
+  <div class="demo">
+    <small>Risk explorer · Illustrative data</small>
+    <div class="bands" role="group" aria-label="Explore example bookings">
+      <button aria-pressed="true">High</button><button aria-pressed="false">Medium</button><button aria-pressed="false">Low</button>
+    </div>
+    <div aria-live="polite">
+      <div class="reading"><b id="score">82</b> / 100 risk score</div>
+      <div class="track"><div></div></div>
+      <p id="reason">Repeated cancellations and unanswered calls.</p>
+      <strong id="action">Call first to confirm the time slot.</strong>
+    </div>
+  </div>
+  <details>
+    <summary>View project details</summary>
+    <div class="study">
+      <div><h3>01 &nbsp; Select a collection date</h3><p>The date picker defaults to today. I pass the selected date into a MySQL query through SQLAlchemy to retrieve eligible B2C bookings for returning customers. The filter uses the scheduled sample collection date, so bookings made earlier still appear.</p></div>
+      <div><h3>02 &nbsp; Build the booking history</h3><p>I use customer ID and mobile number together to match repeat bookings. I separate the number of affected bookings from the number of remarks, so repeated notes on one cancellation don’t look like several cancelled visits.</p></div>
+      <div><h3>03 &nbsp; Explain the score</h3><p>The dashboard brings together past cancellations, reschedules, holds, call responses, address verification, customer tenure and lifetime value. A rule-based score groups bookings into low (below 40), medium (40 to under 70) and high risk (70 to 100). The score sets review priority. It doesn’t represent a probability.</p></div>
+      <div><h3>04 &nbsp; Plan follow-up</h3><p>I use Pandas to prepare the data and Plotly to show the risk mix in Streamlit. The team can filter by risk, search for a booking and review its reasons and suggested action before contacting a customer.</p></div>
+    </div>
+    <p><strong>Validation</strong> I checked the workflow on a small set of bookings. Measuring predictive accuracy requires a separate test using only information available before each follow-up and comparing the rankings with final outcomes.</p>
+  </details>
+</div>
 <div class="cards">
 <button class="glass"><strong>Sales Forecasting ↗</strong><span class="chart" aria-hidden="true"></span>Python · ARIMA · Prophet</button>
 <button class="glass"><strong>Customer Churn ↗</strong><span class="chart" aria-hidden="true"></span>Python · Scikit-learn · Pandas</button>

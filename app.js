@@ -49,3 +49,21 @@ for(const height of [28,43,36,61,52,81,68,95]){
   bar.style.height=height+'%';
   charts[1].append(bar);
 }
+
+// Fictional examples only. No customer data or database connection.
+const examples = [
+  [82, 'Repeated cancellations and unanswered calls.', 'Call first to confirm the time slot.'],
+  [54, 'A previous reschedule and an unverified address.', 'Confirm the address and preferred time.'],
+  [18, 'Recent visits completed and address verified.', 'Send the usual appointment reminder.']
+];
+const bands = document.querySelectorAll('.bands button');
+bands.forEach((button,index)=>{
+  button.onclick=()=>{
+    const [score,reason,action]=examples[index];
+    bands.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    document.querySelector('#score').textContent=score;
+    document.querySelector('.track div').style.width=score+'%';
+    document.querySelector('#reason').textContent=reason;
+    document.querySelector('#action').textContent=action;
+  };
+});
